@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101827">
+	<meta name="description" content="SKYCAST — a beautifully clear, live weather dashboard powered by Open-Meteo.">
+	<title>SKYCAST — Live Weather Dashboard</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+<body data-weather="clear" data-time-period="night">
+	<div class="nature-scene" aria-hidden="true">
+		<div class="scene-sky"><span class="scene-stars"></span><span class="scene-sun"></span><span class="scene-moon"></span>
+			<span class="scene-cloud scene-cloud--one"></span><span class="scene-cloud scene-cloud--two"></span><span class="scene-cloud scene-cloud--three"></span>
+		</div>
+		<svg class="scene-landscape" viewBox="0 0 1440 520" preserveAspectRatio="none" focusable="false">
+			<path class="terrain terrain--distant" d="M0 234 112 155 207 212 351 95 476 213 600 137 720 222 875 102 1012 214 1147 126 1291 212 1377 159 1440 198V520H0Z"/>
+			<path class="terrain terrain--middle" d="M0 274Q129 207 255 263T510 257Q630 189 762 255T1018 253Q1158 191 1288 245T1440 224V520H0Z"/>
+			<path class="terrain terrain--front" d="M0 322Q168 268 321 310T635 304Q795 246 954 304T1263 291Q1368 276 1440 300V520H0Z"/>
+			<path class="terrain-ridge" d="M0 330Q168 276 321 318T635 312Q795 254 954 312T1263 299Q1368 284 1440 308"/>
+			<path class="forest" d="M0 335 19 298 26 318 34 282 42 318 53 291 63 330 77 286 90 332 106 298 117 335 131 288 145 333 160 296 171 339 185 301 199 341 213 302 227 343 243 296 256 338 270 306 284 345 300 298 316 342 332 307 348 346 364 302 378 342 392 299 407 341 423 305 439 344 455 300 471 340 487 307 502 346 518 300 534 341 551 304 566 345 582 297 598 341 615 307 629 346 645 299 660 343 677 304 692 344 708 298 724 341 740 306 755 344 772 300 787 339 803 304 819 344 836 298 850 340 867 305 883 345 899 298 915 340 930 302 946 342 962 302 977 342 993 307 1008 344 1025 299 1040 341 1058 303 1073 343 1089 298 1104 340 1120 304 1136 345 1151 299 1168 342 1183 307 1199 344 1215 301 1230 340 1247 305 1261 344 1278 298 1294 341 1310 305 1326 345 1342 299 1358 340 1374 302 1390 343 1407 297 1422 340 1440 300V520H0Z"/>
+		</svg>
+	</div>
+	<div class="weather-effects" id="weatherEffects" aria-hidden="true"></div>
+	<div class="dashboard-app" id="top">
+		<aside class="sidebar" aria-label="Main navigation">
+			<a class="brand" href="#overview" aria-label="SKYCAST dashboard">
+				<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 25.8a8.4 8.4 0 0 1 1.2-16.7A10.2 10.2 0 0 1 31.6 13a6.5 6.5 0 0 1 .3 12.8H11Z"/><path d="m15 31 2.5-3m5.5 3 2.5-3"/></svg></span>
+				<span class="brand-copy"><strong>SKYCAST</strong><small>LIVE WEATHER</small></span>
+			</a>
+			<p class="sidebar-label">WORKSPACE</p>
+			<nav class="side-nav" aria-label="Dashboard sections">
+				<a class="side-link active" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>Dashboard</span></a>
+				<a class="side-link" href="#hourly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M7 15l4-5 4 3 5-7"/></svg><span>Hourly charts</span></a>
+				<a class="side-link" href="#recentHeading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 20-1.4-1.3C5.6 14.2 2.5 11.4 2.5 8a4.9 4.9 0 0 1 8.4-3.4L12 5.7l1.1-1.1A4.9 4.9 0 0 1 21.5 8c0 3.4-3.1 6.2-8.1 10.7L12 20Z"/></svg><span>Saved places</span></a>
+				<a class="side-link" href="#airTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M4 16h7a3 3 0 1 1-3 3"/></svg><span>Air quality</span></a>
+				<a class="side-link" href="#week"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3m2 0h3m-8 4h3"/></svg><span>5-day forecast</span></a>
+			</nav>
+			<div class="sidebar-bottom"><div class="sidebar-tip"><span class="tip-spark">✦</span><p>Weather changes.<br><strong>Stay one step ahead.</strong></p><span class="sidebar-credit">Live data by Open-Meteo</span></div><button class="sidebar-theme" id="themeToggle" type="button" aria-label="Switch to light mode"><span class="theme-icon"><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.6A8.6 8.6 0 0 1 8.4 3.8 8.7 8.7 0 1 0 20.2 15.6Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span>Appearance</span><span class="theme-state">Auto</span></button></div>
+		</aside>
+		<div class="dashboard-main">
+			<header class="dashboard-topbar">
+				<div class="top-location"><span class="top-location-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><strong id="headerLocation">Loading location</strong><span id="headerTemperature">—</span></div></div>
+				<div class="search-area"><form class="search-form" id="searchForm" role="search" autocomplete="off"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg><label class="visually-hidden" for="citySearch">Search for a city</label><input id="citySearch" type="search" placeholder="Search city, country or postal code…" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" aria-label="Search city or country"><button class="search-submit" type="submit" aria-label="Search weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><ul class="suggestions" id="suggestions" role="listbox" hidden></ul></form></div>
+				<nav class="forecast-tabs" aria-label="Forecast navigation"><a class="forecast-tab" href="#overview">Today</a><a class="forecast-tab active" href="#week">Weekly</a></nav>
+				<div class="top-actions"><button class="location-button" id="locationButton" type="button" title="Use GPS location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>My location</span></button><button class="icon-button refresh-button" id="refreshButton" type="button" aria-label="Refresh weather" title="Refresh weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.8 9A7.5 7.5 0 0 1 18 6.5L20 8M4 17v-5h5m10.2 3A7.5 7.5 0 0 1 6 17.5L4 16"/></svg></button></div>
+			</header>
+			<main class="dashboard-content">
+				<div class="dashboard-heading" id="overview"><div><p class="eyebrow"><span class="live-dot"></span> YOUR WEATHER, AT A GLANCE</p><h1>Weather dashboard</h1></div><div class="heading-date"><span id="localDate">—</span><strong id="localTime">—</strong></div></div>
+				<div class="status-message" id="statusMessage" role="status" aria-live="polite" hidden></div>
+				<div class="dashboard-grid">
+					<div class="primary-column">
+						<section class="current-card glass-card" id="currentCard" aria-labelledby="cityName"><div class="card-glow" aria-hidden="true"></div>
+							<div class="current-topline"><div class="location-heading"><span class="location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h2 id="cityName">Loading weather…</h2><p id="locationMeta">Connecting to live forecast</p></div></div><div class="unit-switch" role="group" aria-label="Temperature units"><button type="button" class="unit-button active" data-unit="c" aria-pressed="true">°C</button><span aria-hidden="true">/</span><button type="button" class="unit-button" data-unit="f" aria-pressed="false">°F</button></div></div>
+							<div class="current-hero"><div class="temperature-block"><p class="temperature" id="currentTemp">—<span>°</span></p><p class="condition" id="currentCondition">Fetching conditions</p><p class="feels-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3"/></svg> Feels like <strong id="feelsLike">—</strong></p><div class="today-extremes"><span>H: <b id="highTemp">—</b></span><i></i><span>L: <b id="lowTemp">—</b></span></div></div><div class="current-icon-wrap"><div class="main-weather-icon" id="currentIcon" aria-label="Current weather icon"></div><span class="live-condition-label" id="heroCondition">LIVE CONDITIONS</span></div></div>
+							<div class="current-bottom"><div class="date-block"><span class="mini-label">LOCAL TIME</span><strong id="localDateCompact">—</strong><span id="localTimeCompact">—</span></div><div class="hero-stats"><div><span class="mini-label">HUMIDITY</span><strong id="heroHumidity">—</strong></div><div><span class="mini-label">WIND</span><strong id="heroWind">—</strong></div><div><span class="mini-label">PRESSURE</span><strong id="heroPressure">—</strong></div></div></div>
+							<div class="hero-chart" id="hourly"><div class="chart-heading"><div><span class="chart-title">Temperature</span><span class="chart-subtitle">Next 24 hours</span></div><div class="chart-legend"><span class="legend-dot"></span><span class="chart-unit" id="chartUnit">°C</span></div></div><div class="chart-wrap" id="chartWrap"><svg id="temperatureChart" class="temperature-chart" role="img" aria-label="Hourly temperature forecast chart" viewBox="0 0 1000 220" preserveAspectRatio="none"></svg><div class="chart-tooltip" id="chartTooltip" role="status" hidden></div></div><div class="hourly-list" id="hourlyList" aria-label="Hourly forecast"></div></div>
+						</section>
+						<section class="details-grid" aria-label="Weather details">
+							<article class="detail-card glass-card"><span class="detail-icon humidity-icon"><svg viewBox="0 0 24 24"><path d="M12 3s7 7.1 7 12a7 7 0 0 1-14 0c0-4.9 7-12 7-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg></span><span class="detail-label">HUMIDITY</span><strong class="detail-value" id="humidity">—</strong><span class="detail-note" id="humidityNote">Relative humidity</span></article>
+							<article class="detail-card glass-card"><span class="detail-icon wind-icon"><svg viewBox="0 0 24 24"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M4 16h7a3 3 0 1 1-3 3"/></svg></span><span class="detail-label">WIND</span><strong class="detail-value" id="windSpeed">—</strong><span class="detail-note" id="windDirection">Direction —</span></article>
+							<article class="detail-card glass-card"><span class="detail-icon pressure-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12 17 8M7 16h10"/></svg></span><span class="detail-label">PRESSURE</span><strong class="detail-value" id="pressure">—</strong><span class="detail-note">Sea-level pressure</span></article>
+							<article class="detail-card glass-card"><span class="detail-icon uv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span class="detail-label">UV INDEX</span><strong class="detail-value" id="uvIndex">—</strong><span class="detail-note" id="uvNote">Current UV exposure</span></article>
+						</section>
+						<section class="recent-section glass-card" aria-labelledby="recentHeading"><div class="section-heading"><div><p class="eyebrow">YOUR PLACES</p><h2 id="recentHeading">Saved locations</h2></div><button class="text-button" id="clearHistory" type="button">Clear all</button></div><div class="recent-list" id="recentList"><p class="empty-recent">Your searched places will appear here.</p></div></section>
+					</div>
+					<aside class="forecast-column">
+						<section class="weekly-panel glass-card" id="week" aria-labelledby="weekHeading"><div class="weekly-panel-head"><div><p class="eyebrow">YOUR OUTLOOK</p><h2 id="weekHeading">This week</h2></div><div class="week-controls"><span>5 DAYS</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></div></div><div class="week-today-label">Daily forecast</div><div class="weekly-list" id="weeklyList" aria-label="Five-day forecast"></div></section>
+						<section class="side-metrics" aria-label="Daylight and air quality">
+							<article class="sun-card glass-card" aria-labelledby="sunTitle"><div class="section-title-row"><div><p class="eyebrow">DAYLIGHT</p><h2 id="sunTitle">Sunrise & sunset</h2></div><span class="sun-symbol" aria-hidden="true">☼</span></div><div class="sun-times"><div><span class="mini-label">SUNRISE</span><strong id="sunrise">—</strong></div><div class="sunset-time"><span class="mini-label">SUNSET</span><strong id="sunset">—</strong></div></div><div class="sun-arc" aria-label="Sunrise to sunset timeline"><div class="sun-track"><span class="sun-progress" id="sunProgress"></span><span class="sun-marker" id="sunMarker">☀</span></div><div class="sun-track-labels"><span>DAWN</span><span id="daylightLength">DAYLIGHT</span><span>DUSK</span></div></div></article>
+							<article class="air-card glass-card" id="airQuality" aria-labelledby="airTitle"><div class="section-title-row"><div><p class="eyebrow">OUTDOOR CHECK</p><h2 id="airTitle">Air quality</h2></div><span class="air-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M4 16h7a3 3 0 1 1-3 3"/></svg></span></div><div class="air-reading"><strong id="airValue">—</strong><div><b id="airLabel">Loading</b><span id="airDescription">US AQI · Open-Meteo</span></div></div><div class="air-meter" role="img" aria-label="Air quality index"><span id="airMeterFill"></span></div><p class="air-footnote" id="airFootnote">Air quality data may be unavailable in some regions.</p></article>
+						</section>
+						<p class="data-credit">Live forecast by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a><span id="updatedLabel">Live conditions</span></p>
+					</aside>
+				</div>
+			</main>
+		</div>
+	</div>
+</body>
+</html>
